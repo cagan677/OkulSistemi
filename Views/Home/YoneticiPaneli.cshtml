@@ -1,0 +1,58 @@
+@model List<OkulSistemi.Models.Kullanici>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">👑 Yönetici Paneli</h2>
+    
+    <!-- GÖREV 4: Admin Kontrol (İstatistikler) -->
+    <div class="row mb-4 text-center">
+        <div class="col-md-4">
+            <div class="card bg-info text-white shadow-sm py-2">
+                <h5>Toplam Öğrenci</h5>
+                <h2>@Model.Count(x => x.Rol == "Öğrenci")</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning text-dark shadow-sm py-2">
+                <h5>Toplam Öğretmen</h5>
+                <h2>@Model.Count(x => x.Rol == "Öğretmen")</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-danger text-white shadow-sm py-2">
+                <h5>Toplam Yönetici</h5>
+                <h2>@Model.Count(x => x.Rol == "Yönetici")</h2>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-striped border shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Kullanıcı Bilgisi</th>
+                <th>E-posta</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model) {
+                <tr>
+                    <td>
+                        <!-- GÖREV 3: Emoji Ekleme -->
+                        @if (user.Rol == "Öğrenci") { <span class="fs-5 me-2">🎓</span> }
+                        else if (user.Rol == "Öğretmen") { <span class="fs-5 me-2">👨‍🏫</span> }
+                        else if (user.Rol == "Yönetici") { <span class="fs-5 me-2">⭐</span> }
+                        
+                        <span class="fw-bold">@user.AdSoyad</span>
+                    </td>
+                    <td>@user.Email</td>
+                    <td>
+                        <span class="badge @(user.Rol == "Yönetici" ? "bg-danger" : (user.Rol == "Öğretmen" ? "bg-warning" : "bg-info"))">
+                            @user.Rol
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="/Home/Kayit" class="btn btn-secondary shadow-sm">Yeni Kayıt Ekle</a>
+</div>
