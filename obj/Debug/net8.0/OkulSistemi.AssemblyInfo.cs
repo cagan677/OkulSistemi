@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OkulSistemi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dd245b680bafe3bed786ec8e1066bf726aa6cc35")]
 [assembly: System.Reflection.AssemblyProductAttribute("OkulSistemi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OkulSistemi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
